@@ -56,8 +56,29 @@ otros dos diarios.
 │   └── diagnostico_scraping.py
 └── elcomercio/
     ├── exploracion_api.py   # primeras pruebas contra el endpoint
+    ├── pruebas_contenido.py # pruebas de extracción del cuerpo completo de la noticia
     └── pipeline_listado.ipynb
 ```
+
+## Hallazgos: contenido completo de El Comercio
+
+Hallazgos de la fase de pruebas de contenido (`elcomercio/pruebas_contenido.py`),
+validados con `requests` sobre 5 artículos de secciones distintas (opinión,
+mundo, respuestas, lima y economía):
+
+- **El cuerpo del artículo se extrae con `#contenedor p.sc__font-paragraph`.**
+  La clase lleva **doble guion bajo** (`sc__`, convención BEM). Escribirla con un
+  solo guion bajo (`sc_font-paragraph`) es un error fácil de cometer y **falla en
+  silencio**: no lanza error, solo devuelve una lista vacía.
+- **El contenido llega completo en el HTML crudo** (`requests`, sin ejecutar
+  JavaScript), incluso en artículos marcados internamente con las clases
+  `sc__nota-premium paywall`. El paywall de El Comercio es una capa visual del
+  lado del cliente, no un bloqueo del servidor; se confirmó empíricamente contra
+  un artículo que en el navegador mostraba el bloqueo de login.
+- **Método de respaldo: JSON-LD.** Cada artículo incluye un bloque
+  `<script type="application/ld+json">` con el campo `articleBody` (texto
+  completo en una sola cadena, sin saltos de párrafo). Sirve cuando el selector
+  CSS principal no aplique, por ejemplo si el sitio cambia sus clases.
 
 ## Instalación
 
