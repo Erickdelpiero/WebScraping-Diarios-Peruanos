@@ -55,14 +55,15 @@ otros dos diarios.
 ├── diagnostico/
 │   └── diagnostico_scraping.py
 └── elcomercio/
-    ├── exploracion_api.py   # primeras pruebas contra el endpoint
-    ├── pruebas_contenido.py # pruebas de extracción del cuerpo completo de la noticia
-    └── pipeline_listado.ipynb
+    ├── exploracion_api.py        # primeras pruebas contra el endpoint
+    ├── extraccion_contenido.py   # extracción validada del cuerpo completo de una noticia
+    ├── pipeline_listado.ipynb    # paso 1: listado de noticias (título, fecha, URL, resumen)
+    └── pipeline_contenido.ipynb  # paso 2: contenido completo, reanudable
 ```
 
 ## Hallazgos: contenido completo de El Comercio
 
-Hallazgos de la fase de pruebas de contenido (`elcomercio/pruebas_contenido.py`),
+Hallazgos de la fase de pruebas de contenido (`elcomercio/extraccion_contenido.py`),
 validados con `requests` sobre 5 artículos de secciones distintas (opinión,
 mundo, respuestas, lima y economía):
 
@@ -99,12 +100,16 @@ Para ejecutar el notebook se necesita Jupyter, que no está en `requirements.txt
 
 ## Estado actual
 
-- **El Comercio, listado de noticias: funcional.** El notebook
+- **El Comercio, pipeline de listado: completo y validado.** El notebook
   `elcomercio/pipeline_listado.ipynb` extrae título, fecha, URL y resumen de
   cada noticia, día por día, y fue validado con una corrida completa:
   61,386 noticias únicas, 268 días consultados, 0 días fallidos.
-- **El Comercio, contenido completo de cada noticia: en progreso.**
-- **Diario Correo: en progreso.** Todavía no hay código en el repositorio.
+- **El Comercio, pipeline de contenido: implementado, pendiente de ejecución
+  real.** `elcomercio/pipeline_contenido.ipynb` obtiene el texto completo de cada
+  noticia del listado, con avance guardado por artículo para poder detenerlo y
+  reanudarlo. Todavía no se ha ejecutado contra el servidor, por lo que aún no hay
+  resultados que reportar.
+- **Diario Correo: no iniciado.** Todavía no hay código en el repositorio.
 
 ## Sobre los datos
 
