@@ -1,35 +1,29 @@
 """
-pruebas_contenido.py
+extraccion_contenido.py
 
-Script de DIAGNÓSTICO (no es el pipeline final) para validar una hipótesis
-antes de automatizar la extracción de contenido a escala.
+Extrae el cuerpo completo de una noticia de El Comercio a partir del HTML crudo
+(requests + BeautifulSoup, sin ejecutar JavaScript). Es la herramienta validada
+que usa `pipeline_contenido.ipynb` (`from extraccion_contenido import extraer_contenido`).
 
-Hipótesis a validar
--------------------
-El Comercio usa un paywall "medido" (Piano/Tinypass). En el navegador, cuando
-hay suficiente historial de lectura guardado en cookies/localStorage, aparece
-un popup de login que tapa el artículo. La hipótesis es que ese paywall es una
-capa del LADO DEL CLIENTE (JavaScript que oculta contenido que YA viene en el
-HTML) y no un bloqueo del lado del servidor.
+Qué se validó
+-------------
+El Comercio usa un paywall "medido" (Piano/Tinypass) que en el navegador puede
+mostrar un popup de login sobre el artículo. Se comprobó, sobre 5 artículos de
+secciones distintas, que ese paywall es una capa del LADO DEL CLIENTE: el texto
+completo ya viene en el HTML que entrega el servidor, así que un `requests` puro
+(sin cookies de navegador ni JavaScript) recibe el artículo completo.
 
-Evidencia previa que la respalda: el diagnóstico estático/dinámico encontró el
-100% del contenido en el HTML crudo (sin ejecutar JS), y en el popup se ve el
-artículo "detrás" sin poder hacer scroll.
+Cómo se extrae el texto (ver los comentarios de SELECTOR_CUERPO más abajo)
+    Método A: párrafos `#contenedor p.sc__font-paragraph`.
+    Método B (respaldo): campo `articleBody` del JSON-LD embebido.
 
-Qué comprueba este script
--------------------------
-Un `requests` puro, sin cookies de navegador ni JavaScript, es un lector "sin
-historial". Si la hipótesis es cierta, debería recibir el artículo completo.
-Para cada URL de prueba se reporta cuántos caracteres de texto llegaron, si
-aparece algún mensaje de suscripción y las primeras 100 palabras, para que la
-decisión de si el contenido llegó completo o cortado la tome una persona leyendo
-el resultado, artículo por artículo.
+Uso manual
+----------
+Ejecutar este archivo directamente recorre `URLS_DE_PRUEBA` e imprime un resumen
+comparativo por consola (método usado, longitud, primeras 100 y últimas 50
+palabras) para revisar a ojo si el artículo llegó completo:
 
-Este script NO guarda datos, NO pagina y NO está pensado para recorrer miles de
-URLs: solo hace unas pocas peticiones de muestra.
-
-Uso:
-    python pruebas_contenido.py
+    python extraccion_contenido.py
 """
 
 import json
@@ -157,6 +151,8 @@ def extraer_contenido(url: str) -> dict:
         ultimas_50_palabras            : vista previa del final (para comprobar
                                          que el artículo no se corta a mitad).
         texto_completo                 : todo el texto extraído.
+        bytes_html                     : peso de la respuesta HTTP en bytes (lo usa
+                                         el piloto del pipeline para medir carga).
 
     Valores de `metodo`:
         "CSS: <selector>"   Método A (principal).
@@ -209,6 +205,7 @@ def extraer_contenido(url: str) -> dict:
         "primeras_100_palabras": " ".join(palabras[:100]),
         "ultimas_50_palabras": " ".join(palabras[-50:]),
         "texto_completo": texto,
+        "bytes_html": len(respuesta.content),
     }
 
 

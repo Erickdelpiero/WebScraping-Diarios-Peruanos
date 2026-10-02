@@ -3,6 +3,7 @@
 
 # Datasets generados (no versionar contenido periodístico extraído)
 *.csv
+*.jsonl
 
 ### Python ###
 # Byte-compiled / optimized / DLL files
