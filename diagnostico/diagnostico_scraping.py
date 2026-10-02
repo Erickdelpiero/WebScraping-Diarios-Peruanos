@@ -221,19 +221,19 @@ if __name__ == "__main__":
     # de lo que ves en pantalla.
     sitios_a_probar = {
         "El Comercio": {
-            "url": "https://elcomercio.pe/archivo/todas/2026-09-18/?ref=ecr",
+            "url": "https://elcomercio.pe/lima/ositran-verifica-culminacion-de-obras-de-la-fase-1b-del-nuevo-terminal-del-jorge-chavez-ultimas-noticia/",
             "fragmentos": [
-                "El concierto reunirá a exintegrantes de Salserín, Adolescentes y Salsa Kids el 19 de diciembre en el recinto Costa 21 de San Miguel",
-                "¡A punta de garra! Juan Pablo Varillas remontó 2-1 a Daniel Vallejo en la Copa Davis 2026",
-                "Andrea Luna habla de su reciente participación en la obra de teatro",
+                "El Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (Ositrán) informó que culminó la supervisión de las obras",
+                "La Fase 1B incorporó 63,000 metros cuadrados adicionales a los 209,000 ya operativos en la Fase 1A",
+                "La supervisión también verificó la incorporación de dos nuevos sistemas de recogida de equipajes",
             ],
         },
         "Diario Correo": {
-            "url": "https://diariocorreo.pe/ultimas-noticias/?ref=dcr",
+            "url": "https://diariocorreo.pe/espectaculos/robbie-williams-regresa-a-lima-concierto-sera-el-12-de-diciembre-en-san-marcos-noticia/",
             "fragmentos": [
-                "Candidato a primer regidor cuestionó decisión a favor de Rutas de Lima por parte de tribunal internacional. Concesionaria solicitaba indemniza",
-                "Reconocen a la matriarca de la cocina tradicional cataquense",
-                "El pontífice recorrió los Campos Elíseos en el papamóvil y se detuvo para bendecir a varios bebés",
+                "Robbie Williams confirmó su regreso a Lima para ofrecer el gran cierre de su gira",
+                "se presentará el sábado 12 de diciembre en el Estadio de San Marcos",
+                "Las entradas adquiridas para el concierto del 24 de setiembre serán válidas para la nueva fecha del 12 de diciembre",
             ],
         },
     }
