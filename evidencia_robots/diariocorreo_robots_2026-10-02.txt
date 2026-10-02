@@ -1,0 +1,115 @@
+ # Consultado el 2026-10-02
+
+User-agent: *
+User-agent: Googlebot
+User-agent: Googlebot-News
+User-agent: Googlebot-Image
+User-agent: Googlebot-Video
+User-agent: Googlebot-Mobile
+
+Sitemap: https://diariocorreo.pe/sitemap/?outputType=xml
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/deportes/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/economia/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/edicion/lima/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/espectaculos/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/miscelanea/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/mundo/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/peru/ 
+Sitemap: https://diariocorreo.pe/arcio/google-news-feed/category/politica/ 
+Sitemap: https://diariocorreo.pe/sitemap/web/miscelanea/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/news/deportes/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/web/edicion/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/news/edicion/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/news/economia/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/web/peru/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/news/espectaculos/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/web/espectaculos/?outputType=xml
+Sitemap: https://diariocorreo.pe/sitemap/news/miscelanea/?outputType=xml
+
+User-agent: PetalBot
+Allow:
+
+Disallow: /buscar/
+
+User-agent: UbiCrawler
+Disallow: /
+
+User-agent: DOC
+Disallow: /
+
+User-agent: Zao
+Disallow: /
+
+User-agent: sitecheck.internetseer.com
+Disallow: /
+
+User-agent: Zealbot
+Disallow: /
+
+User-agent: MSIECrawler
+Disallow: /
+
+User-agent: SiteSnagger
+Disallow: /
+
+User-agent: WebStripper
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: Fetch
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: TeleportPro
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: linko
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+User-agent: Microsoft.URL.Control
+Disallow: /
+
+User-agent: Xenu
+Disallow: /
+
+User-agent: larbin
+Disallow: /
+
+User-agent: libwww
+Disallow: /
+
+User-agent: ZyBORG
+Disallow: /
+
+User-agent: Download Ninja
+Disallow: /
+
+User-agent: wget
+Disallow: /
+
+User-agent: grub-client
+Disallow: /
+
+User-agent: k2spider
+Disallow: /
+
+User-agent: NPBot
+Disallow: /
+
+User-agent: WebReaper
+Disallow: /
+ 
