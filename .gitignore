@@ -4,6 +4,9 @@
 # Datasets generados (no versionar contenido periodístico extraído)
 *.csv
 *.jsonl
+*.pkl
+.~lock.*#
+snapshot*.jsonl
 
 ### Python ###
 # Byte-compiled / optimized / DLL files
