@@ -13,7 +13,7 @@ resultado final.
 | Diario | Estado |
 |---|---|
 | El Comercio | Incluido |
-| Diario Correo | Incluido |
+| Diario Correo | No iniciado |
 | La República | **Excluido deliberadamente** (ver abajo) |
 
 ### Por qué se excluyó La República
@@ -104,18 +104,25 @@ Para ejecutar el notebook se necesita Jupyter, que no está en `requirements.txt
   `elcomercio/pipeline_listado.ipynb` extrae título, fecha, URL y resumen de
   cada noticia, día por día, y fue validado con una corrida completa:
   61,386 noticias únicas, 268 días consultados, 0 días fallidos.
-- **El Comercio, pipeline de contenido: implementado, pendiente de ejecución
-  real.** `elcomercio/pipeline_contenido.ipynb` obtiene el texto completo de cada
+- **El Comercio, pipeline de contenido: completo y validado.**
+  `elcomercio/pipeline_contenido.ipynb` obtuvo el texto completo de cada
   noticia del listado, con avance guardado por artículo para poder detenerlo y
-  reanudarlo. Todavía no se ha ejecutado contra el servidor, por lo que aún no hay
-  resultados que reportar.
+  reanudarlo. De las 61,386 noticias del listado, 58,992 quedaron con texto
+  (96.1%) y 2,384 sin cuerpo de artículo (videos, blogs en vivo, páginas sin
+  texto extraíble — ver la política de reintentos documentada en el propio
+  notebook). El detalle por noticia vive en el JSONL de salida, que no se
+  incluye en el repositorio por ser datos, no código.
 - **Diario Correo: no iniciado.** Todavía no hay código en el repositorio.
 
-## Sobre los datos
+## Uso responsable
 
-Los datasets extraídos (archivos `.csv`) **no se incluyen** en el repositorio
-(están excluidos en `.gitignore`): contienen contenido periodístico de terceros.
-Solo se publica el código para generarlos.
+Antes de extraer datos de un diario se consultó y respetó su `robots.txt`
+(ver [`evidencia_robots/`](evidencia_robots/)); es la razón por la que La
+República fue excluida. Las peticiones al servidor se hacen con pausas
+aleatorias entre ellas para no sobrecargarlo ni comportarse como un bot
+agresivo. Los datasets extraídos (`.csv` y `.jsonl`) **no se incluyen** en el
+repositorio (están excluidos en `.gitignore`): contienen contenido
+periodístico de terceros. Solo se publica el código para generarlos.
 
 ## Licencia
 
