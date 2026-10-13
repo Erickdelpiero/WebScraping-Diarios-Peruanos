@@ -192,6 +192,8 @@ pyrightconfig.json
 [Ll]ib64
 [Ll]ocal
 [Ss]cripts
+# ...salvo la carpeta scripts/ del proyecto (runner de los notebooks)
+!/scripts/
 pyvenv.cfg
 pip-selfcheck.json
 
