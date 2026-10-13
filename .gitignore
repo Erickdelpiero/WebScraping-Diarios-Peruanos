@@ -5,6 +5,9 @@
 *.csv
 *.jsonl
 *.pkl
+*.parquet
+# Temporales de escrituras atómicas (p. ej. *_completo.csv.tmp)
+*.tmp
 .~lock.*#
 snapshot*.jsonl
 
