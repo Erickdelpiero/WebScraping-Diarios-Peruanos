@@ -54,12 +54,37 @@ otros dos diarios.
 ├── common/                  # reservada para utilidades compartidas entre diarios (vacía por ahora)
 ├── diagnostico/
 │   └── diagnostico_scraping.py
+├── scripts/
+│   └── run_nb.py                 # ejecuta los notebooks sin Jupyter (p. ej. en segundo plano)
 └── elcomercio/
     ├── exploracion_api.py        # primeras pruebas contra el endpoint
     ├── extraccion_contenido.py   # extracción validada del cuerpo completo de una noticia
     ├── pipeline_listado.ipynb    # paso 1: listado de noticias (título, fecha, URL, resumen)
-    └── pipeline_contenido.ipynb  # paso 2: contenido completo, reanudable
+    ├── pipeline_contenido.ipynb  # paso 2: contenido completo, reanudable
+    └── unificar_anios.py         # paso 3: une los años consolidados en un solo corpus
 ```
+
+## Ejecución por año
+
+Los dos notebooks están parametrizados por año: `ELCOMERCIO_ANIO` y
+`ELCOMERCIO_ETIQUETA` (sufijo de todos los archivos de salida; por defecto, el
+año). Lo más simple es ejecutarlos con el runner, desde la raíz del repositorio:
+
+```bash
+python3 scripts/run_nb.py listado 2025     # paso 1 -> elcomercio_noticias_2025.csv
+setsid nohup python3 scripts/run_nb.py completo 2025 > ejecucion_contenido_2025.log 2>&1 < /dev/null & disown
+                                           # paso 2 -> elcomercio_contenido_2025.jsonl
+python3 elcomercio/unificar_anios.py 2025 2026   # paso 3 (tras la Parte 4 de cada año)
+```
+
+El notebook de listado se niega a ejecutarse si el CSV final de esa etiqueta ya
+existe, para no sobrescribir un listado terminado.
+
+**Frontera entre años (UTC vs. Perú).** El parámetro `date` del endpoint filtra
+por **día calendario de Perú** (UTC-5), mientras que `display_date` viene en UTC.
+Un año A cubre por tanto, en UTC, `[A-01-01T05:00Z, (A+1)-01-01T05:00Z)`, y dos
+años consecutivos quedan contiguos, sin hueco ni solapamiento. El corpus
+unificado conserva `fecha` en UTC y agrega `fecha_peru`.
 
 ## Hallazgos: contenido completo de El Comercio
 
@@ -95,8 +120,10 @@ source .venv/bin/activate        # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Para ejecutar el notebook se necesita Jupyter, que no está en `requirements.txt`
-(se usa solo como entorno de ejecución): `pip install notebook`.
+Para abrir los notebooks de forma interactiva se necesita Jupyter, que no está en
+`requirements.txt` (se usa solo como entorno de ejecución): `pip install notebook`.
+`scripts/run_nb.py` los ejecuta sin Jupyter con `nbclient`/`nbformat`, que sí están
+incluidos.
 
 ## Estado actual
 
@@ -112,6 +139,8 @@ Para ejecutar el notebook se necesita Jupyter, que no está en `requirements.txt
   texto extraíble — ver la política de reintentos documentada en el propio
   notebook). El detalle por noticia vive en el JSONL de salida, que no se
   incluye en el repositorio por ser datos, no código.
+- **El Comercio 2025: en curso.** Mismo pipeline, parametrizado por año
+  (ver "Ejecución por año").
 - **Diario Correo: no iniciado.** Todavía no hay código en el repositorio.
 
 ## Uso responsable
