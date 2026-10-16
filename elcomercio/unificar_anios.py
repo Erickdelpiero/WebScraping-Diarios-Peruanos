@@ -15,7 +15,8 @@ Salida:                  ../elcomercio_corpus_{primera}_{ultima}.csv
 Qué hace
 --------
 1. Lee cada consolidado (todo como texto: los ids no son números) y le agrega
-   `anio_corrida` (la etiqueta de origen).
+   `anio_corrida` (la etiqueta de origen). Aborta si algún consolidado tiene ids
+   vacíos o repetidos, o fechas que no parsean.
 2. Agrega `fecha_peru` = `fecha` (UTC, tal como la entrega el endpoint) - 5 h.
    `fecha` no se modifica.
 3. Revisa la frontera entre años consecutivos. El endpoint filtra `date` por día
@@ -48,6 +49,26 @@ def ruta_consolidado(etiqueta: str) -> Path:
     return RAIZ / f"elcomercio_noticias_{etiqueta}_completo.csv"
 
 
+def validar(df: pd.DataFrame, nombre: str) -> None:
+    """
+    Aborta si un consolidado no es una tabla limpia: ids vacíos o repetidos dentro
+    del mismo año, o fechas que no parsean (síntomas de una fila partida en dos).
+    Los ids repetidos ENTRE años no se tratan aquí: los resuelve la deduplicación.
+    """
+    problemas = []
+    vacios = (df["id"].str.strip() == "").sum()
+    if vacios:
+        problemas.append(f"{vacios} filas con id vacío")
+    repetidos = df.loc[df["id"].duplicated(keep=False) & (df["id"] != ""), "id"].unique()
+    if len(repetidos):
+        problemas.append(f"{len(repetidos)} ids repetidos (p. ej. {list(repetidos[:5])})")
+    malas = df.loc[df["_fecha_utc"].isna(), "id"]
+    if len(malas):
+        problemas.append(f"{len(malas)} fechas que no parsean (ids: {list(malas[:5])})")
+    if problemas:
+        sys.exit(f"{nombre} no es válido, no se unifica: " + "; ".join(problemas))
+
+
 def cargar(etiqueta: str) -> pd.DataFrame:
     ruta = ruta_consolidado(etiqueta)
     if not ruta.exists():
@@ -60,7 +81,8 @@ def cargar(etiqueta: str) -> pd.DataFrame:
     df = df[COLUMNAS].copy()
     df["anio_corrida"] = etiqueta
     # display_date mezcla formatos ("...:01.606Z" y "...:00Z"): ISO8601 acepta ambos.
-    df["_fecha_utc"] = pd.to_datetime(df["fecha"], utc=True, format="ISO8601")
+    df["_fecha_utc"] = pd.to_datetime(df["fecha"], utc=True, format="ISO8601", errors="coerce")
+    validar(df, ruta.name)
     df["fecha_peru"] = (df["_fecha_utc"] - DESFASE_PERU).dt.strftime("%Y-%m-%dT%H:%M:%S")
     return df
 
